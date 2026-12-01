@@ -69,7 +69,7 @@
       border-bottom: 3px solid var(--accent);
     }
     .back-btn {
-      position: absolute; top: 1.3rem; left: 1.4rem; z-index: 2;
+      position: fixed; top: 1.3rem; left: 1.4rem; z-index: 100;
       padding: 0.35rem 0.95rem; border: 1px solid var(--accent); border-radius: 999px;
       background: var(--card); color: var(--accent); font-size: 0.9rem; font-weight: 600; text-decoration: none;
       box-shadow: 0 2px 8px var(--accent-shadow); transition: background-color 0.2s, color 0.2s, transform 0.15s;
@@ -284,11 +284,11 @@
           <ul>
             <li><b>What counts as a word:</b> the text is cut into pieces (tokens) at every space and every punctuation mark. A comma or a bracket becomes a piece of its own, and so does the ending <code>'s</code>. So <em>Death's Head</em> becomes three pieces: <code>death</code> <code>'s</code> <code>head</code>.</li>
             <li><b>Hyphens:</b> a hyphen also cuts a word in two, so <em>Spider-Woman</em> becomes <code>spider</code> <code>-</code> <code>woman</code>. Turn on <em>keep hyphenated words whole</em> to keep it as one word: <code>spider-woman</code>.</li>
-            <li><b>One page at a time:</b> a thread never jumps from one page to the next. All the words in an n-gram come from the same page.</li>
+            <li><b>One page at a time:</b> a thread never jumps from one page to the next. All the words in an n-gram come from the same page. But it can run across the end of a sentence: with punctuation kept, the full stop shows up as a word on the thread; without it, the last word of one sentence sits right next to the first word of the next.</li>
             <li><b>Only the biggest threads are drawn:</b> the <em>threads</em> slider decides how many branches each word gets. The smaller ones are still counted, just not drawn.</li>
             <li><b>Left and right are counted separately:</b> a word on the left and a word on the right don't always appear in the same sentence. Click one on each side to see where they really meet. Words that never appear with your pick fade out.</li>
             <li><b>Thickness:</b> the thicker the thread, the more common the n-gram. Thickness grows with the square root of the count, so rare threads stay visible next to very common ones.</li>
-            <li><b>Removing stopwords:</b> small words like <em>the</em> and <em>of</em> are deleted before counting. So two words that had a small word between them can end up side by side as a bigram.</li>
+            <li><b>Removing stopwords:</b> small words like <em>the</em>, <em>of</em> and <em>was</em> are deleted before counting. We use our own short list of about 90 words, not a standard library list. So two words that had a small word between them can end up side by side as a bigram, and this can change the meaning: "he <em>was</em> killed" becomes "he killed".</li>
           </ul>
         </div>
       </details>
@@ -312,7 +312,7 @@
             <label class="switch"><input type="checkbox" id="opt-stop"><span class="track"></span>remove stopwords</label>
           </div>
           <div class="row">
-            <label class="slider">n-grams <input type="range" id="depth" min="1" max="3" value="2"><b id="depth-val">trigram</b></label>
+            <label class="slider">n-gram per side <input type="range" id="depth" min="1" max="3" value="2"><b id="depth-val">trigram</b></label>
             <label class="slider">threads <input type="range" id="branch" min="2" max="8" value="4"><b id="branch-val">4</b></label>
           </div>
         </div>
@@ -353,7 +353,7 @@
       const key = JSON.stringify(opt);
       if (cache.has(key)) return cache.get(key);
       const wordRe = opt.hyphen
-        ? /[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*|[^\s\p{L}\p{N}]/gu
+        ? /['’]s\b|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*|[^\s\p{L}\p{N}]/gu
         : /['’]s\b|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu;
       const hasWordChar = /[\p{L}\p{N}]/u;
       const tokens = [], starts = [], ends = [], pages = [];
@@ -566,8 +566,8 @@
         <div class="facts">
           <div class="fact"><b>${positions.length.toLocaleString("en")}</b>occurrences</div>
           <div class="fact"><b>${pageCount}</b>page${pageCount === 1 ? "" : "s"}</div>
-          <div class="fact before"><b>${before.kids.size.toLocaleString("en")}</b>different words before</div>
-          <div class="fact after"><b>${after.kids.size.toLocaleString("en")}</b>different words after</div>
+          <div class="fact before"><b>${before.kids.size.toLocaleString("en")}</b>different words (types) before</div>
+          <div class="fact after"><b>${after.kids.size.toLocaleString("en")}</b>different words (types) after</div>
         </div>
         <ul class="tops">${top(current.before, -1)}${top(current.after, 1)}</ul>`;
     }
