@@ -56,10 +56,35 @@
       .hanging-spider, .explorable-logo img { animation: none; }
     }
 
+    /* ---------- Week 6: a spinning gear (science) and a sparkling wand (sorcery), only while Week 6 is shown ---------- */
+    .w6-gear, .w6-wand { display: none; position: absolute; z-index: 1; pointer-events: none; }
+    body:has(#week-6:not([hidden])) .w6-gear, body:has(#week-6:not([hidden])) .w6-wand { display: block; }
+    .w6-gear { top: 1.2rem; left: calc(max(0px, (100vw - 1400px) / 2) + 220px + 3rem); width: 46px; animation: gear-spin 14s linear infinite; }
+    .w6-gear rect { fill: url(#w6-gear-fade); }
+    .w6-gear .ring { fill: none; stroke: url(#w6-gear-fade); stroke-width: 10; }
+    .w6-wand { top: 1.8rem; right: calc(max(0px, (100vw - 1400px) / 2) + 220px + 3rem); width: 84px; animation: wand-wave 4s ease-in-out infinite; transform-origin: 8% 92%; }
+    .w6-wand .stick { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+    .w6-wand .tip { fill: url(#w6-star-fade); }
+    .w6-wand .spark { fill: var(--subtext-accent); transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+    .w6-wand .spark:nth-of-type(2) { animation-delay: -0.6s; } .w6-wand .spark:nth-of-type(3) { animation-delay: -1.2s; }
+    @keyframes gear-spin { to { transform: rotate(360deg); } }
+    @keyframes wand-wave { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+    @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
+    @media (max-width: 640px) { .w6-gear { left: 0.6rem; width: 32px; } .w6-wand { right: 0.6rem; width: 56px; } }
+    @media (prefers-reduced-motion: reduce) { .w6-gear, .w6-wand, .w6-wand .spark { animation: none; } }
+
   </style>
 </head>
 <body>
   <header class="site-header">
+    <svg class="w6-gear" viewBox="0 0 50 50" aria-hidden="true"><defs><linearGradient id="w6-gear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="50" y2="50"><stop offset="0" stop-color="#9dbbd8"/><stop offset="1" stop-color="#d79bc2"/></linearGradient></defs><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(0 25 25)"/><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(45 25 25)"/><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(90 25 25)"/><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(135 25 25)"/><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(180 25 25)"/><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(225 25 25)"/><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(270 25 25)"/><rect x="21" y="0" width="8" height="10" rx="1.5" transform="rotate(315 25 25)"/><circle class="ring" cx="25" cy="25" r="11"/></svg>
+    <svg class="w6-wand" viewBox="0 0 64 64" overflow="visible" aria-hidden="true"><defs><linearGradient id="w6-star-fade" gradientUnits="userSpaceOnUse" x1="33" y1="10" x2="55" y2="31"><stop offset="0" stop-color="#f3cf7a"/><stop offset="1" stop-color="#d79bc2"/></linearGradient></defs>
+      <line class="stick" x1="5" y1="60" x2="40" y2="24"/>
+      <path class="tip" d="M44 10 L47 18 L55 20 L47 23 L44 31 L41 23 L33 20 L41 18 Z"/>
+      <path class="spark" d="M56 4 L57.5 8 L61.5 9.5 L57.5 11 L56 15 L54.5 11 L50.5 9.5 L54.5 8 Z"/>
+      <path class="spark" d="M58 30 L59 33 L62 34 L59 35 L58 38 L57 35 L54 34 L57 33 Z"/>
+      <path class="spark" d="M28 8 L29 11 L32 12 L29 13 L28 16 L27 13 L24 12 L27 11 Z"/>
+    </svg>
     <svg class="hanging-spider" viewBox="0 0 60 120" aria-hidden="true">
       <line x1="30" y1="0" x2="30" y2="78"/>
       <path class="leg" d="M24 84 Q12 76 6 84"/><path class="leg" d="M24 88 Q10 88 4 96"/>
