@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Science or Sorcery?</title>
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <style>
+    /* ---------- Colours: same palette as the GoNuts18 site ---------- */
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #e2e5e9;
+      --card: #ffffff;
+      --soft: #f5f4f5;
+      --accent: #8a0e5c;
+      --accent-2: #b8619b;
+      --header-bg: #fbeff7;
+      --accent-text: #ffffff;
+      --accent-shadow: rgb(138 14 92 / 0.25);
+      --grid: #e7e7e7;
+      --dot: #c3c8ce;
+      --magic: #a3317a;
+      --science: #2f7bb0;
+      --c0: #257de0; --c1: #f47230; --c2: #00b894; --c3: #f2a600;
+      --c4: #ee7fac; --c5: #008a17; --c6: #6a4ce2; --c7: #ec4647;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171a;
+        --text: #e6e8eb;
+        --muted: #9aa4ae;
+        --border: #2c3136;
+        --card: #1b1e22;
+        --soft: #1b191c;
+        --accent: #ff6ec0;
+        --accent-2: #e0a3cc;
+        --header-bg: #2a1b26;
+        --accent-text: #1a0512;
+        --accent-shadow: rgb(255 110 192 / 0.3);
+        --grid: #303030;
+        --dot: #4a5058;
+        --magic: #d9649f;
+        --science: #4f9bd6;
+        --c0: #338ced; --c1: #e76624; --c2: #00a888; --c3: #d28e05;
+        --c4: #e24d8b; --c5: #0aac23; --c6: #9887ef; --c7: #eb6263;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; padding: 3.5rem 1.25rem 2.5rem; text-align: center;
+      background: radial-gradient(circle at 15% 20%, var(--accent-shadow), transparent 40%),
+                  radial-gradient(circle at 85% 85%, var(--accent-shadow), transparent 45%), var(--header-bg);
+      border-bottom: 3px solid var(--accent); }
+    .back-btn { position: fixed; top: 1.3rem; left: 1.4rem; z-index: 100; padding: 0.35rem 0.95rem;
+      border: 1px solid var(--accent); border-radius: 999px; background: var(--card); color: var(--accent);
+      font-size: 0.9rem; font-weight: 600; text-decoration: none; box-shadow: 0 2px 8px var(--accent-shadow);
+      transition: background-color 0.2s, color 0.2s, transform 0.15s; }
+    .back-btn:hover { background: var(--accent); color: var(--accent-text); transform: translateX(-2px); }
+    @media (max-width: 640px) { .back-btn { top: 0.8rem; left: 0.8rem; font-size: 0.8rem; } }
+    .floaters { position: absolute; inset: 0; pointer-events: none; }
+    .floaters span { position: absolute; font-size: 1.6rem; opacity: 0.55; animation: bob 6s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+    .kicker { display: inline-block; padding: 0.2rem 0.9rem; border-radius: 999px; background: var(--accent);
+      color: var(--accent-text); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hero h1 { margin: 0.8rem 0 0.3rem; font-size: clamp(2.2rem, 6vw, 3.6rem); color: var(--accent); line-height: 1.1; }
+    .hero .tagline { margin: 0.2rem auto 0; color: var(--accent-2); font-size: 1.15rem; font-style: italic; }
+
+    /* ---------- Layout ---------- */
+    main { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    section { padding: 1.5rem 0 1rem; }
+    h2 { margin: 0; color: var(--accent); font-size: 1.6rem; }
+    .lead { color: var(--muted); margin: 0.4rem 0 1.2rem; max-width: 780px; }
+    .card { border: 1px solid var(--border); border-radius: 18px; background: var(--card); padding: 1.2rem;
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.04); }
+    details.how { margin: -0.4rem 0 1.2rem; max-width: 780px; }
+    details.how summary { cursor: pointer; color: var(--accent); font-weight: 700; width: fit-content; }
+    details.how summary:hover { text-decoration: underline; }
+    .how h3 { margin: 0.8rem 0 0.3rem; color: var(--accent-2); font-size: 1.05rem; }
+    .how li { margin: 0.3rem 0; }
+
+    /* ---------- Controls ---------- */
+    .controls { display: grid; gap: 0.8rem; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
+    .ctl-label { font-weight: 700; color: var(--accent); font-size: 0.93rem; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--soft); }
+    .seg button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.9rem;
+      padding: 0.3rem 0.9rem; border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+    .seg button small { color: var(--muted); font-size: 0.75rem; }
+    .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+    .seg button[aria-pressed="true"] small { color: var(--accent-text); opacity: 0.85; }
+    .pill { border: 1px solid var(--accent); background: var(--card); color: var(--accent); font: inherit; font-size: 0.88rem;
+      padding: 0.3rem 0.9rem; border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+    .pill:hover, .pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+    select, input[type="search"] { padding: 0.4rem 0.7rem; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text); font: inherit; font-size: 0.92rem; }
+    select:focus, input:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    input[type="search"] { min-width: 220px; }
+
+    /* ---------- Stage ---------- */
+    .stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 1.2rem; margin-top: 1rem; align-items: start; }
+    @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+    .map-box { position: relative; }
+    #map { width: 100%; height: auto; display: block; }
+    #map .grid { stroke: var(--grid); stroke-width: 1; }
+    #map .axis-end { fill: var(--muted); font-size: 13px; }
+    #map .axis-name { fill: var(--accent-2); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+    #map .space-name { fill: var(--accent); font-size: 15px; font-weight: 800; }
+    #map circle.pt { stroke: var(--card); stroke-width: 1.5; cursor: pointer; transition: opacity 0.2s, r 0.15s; }
+    #map circle.pt:hover { r: 8; }
+    #map circle.pt.dim { opacity: 0.18; }
+    #map circle.sel-ring { fill: none; stroke: var(--accent); stroke-width: 2.5; pointer-events: none; }
+    #map text.sel-label { fill: var(--text); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--card);
+      stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+    .tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.25rem 0.55rem; font-size: 0.82rem; box-shadow: 0 4px 12px rgb(0 0 0 / 0.12); white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin: 0.5rem 0 0; font-size: 0.84rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+    .panel { border: 1px solid var(--border); border-radius: 16px; background: var(--soft); padding: 1rem 1.1rem; }
+    .panel h3 { margin: 0 0 0.3rem; color: var(--accent); font-size: 1.15rem; }
+    .panel h4 { margin: 0.9rem 0 0.35rem; font-size: 0.95rem; color: var(--text); }
+    .panel p { margin: 0.35rem 0; font-size: 0.9rem; }
+    .hint { color: var(--muted); font-size: 0.86rem; font-style: italic; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin: 0.6rem 0 0.4rem; }
+    .fact { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.35rem 0.6rem; font-size: 0.8rem; color: var(--muted); }
+    .fact b { display: block; font-size: 1.15rem; color: var(--text); }
+    .poles { display: grid; gap: 0.25rem; font-size: 0.84rem; }
+    .poles .pw { font-weight: 700; }
+    .poles .nb { color: var(--muted); }
+    .pole-side { margin-top: 0.35rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-2); }
+    .lead-text { font-size: 0.86rem; color: var(--muted); border-left: 3px solid var(--accent-2); padding-left: 0.6rem; }
+    .ranks { font-size: 0.88rem; }
+    .fp { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.2rem 0.6rem; align-items: center; font-size: 0.84rem; }
+    .fp .w { text-align: right; font-family: Consolas, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar { position: relative; height: 14px; }
+    .bar::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--grid); }
+    .bar .b { position: absolute; top: 3px; height: 8px; border-radius: 4px; }
+    .bar .o { position: absolute; top: 1px; width: 2px; height: 12px; background: var(--text); opacity: 0.45; border-radius: 1px; }
+    .fp-key { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin: 0.2rem 0 0 8.1rem; }
+    .tries { max-width: 780px; }
+    .tries li { margin: 0.45rem 0; }
+    .tries button { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
+
+    footer { max-width: 1180px; margin: 0 auto; padding: 1rem 1.25rem 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition: none !important; }
+    }
+    .panel a { color: var(--accent); font-weight: 600; }
+
+    /* ---------- fun hero, still pink: a faint lab grid on the science side, sparkles on the magic side ---------- */
+    .hero.fun::before, .hero.fun::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; }
+    .hero.fun::before { left: 0; opacity: .5;
+      background-image: linear-gradient(rgb(47 123 176 / .12) 1px, transparent 1px), linear-gradient(90deg, rgb(47 123 176 / .12) 1px, transparent 1px);
+      background-size: 26px 26px; -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent); mask-image: linear-gradient(90deg, #000 60%, transparent); }
+    .hero.fun::after { right: 0; animation: twinkle 2.5s ease-in-out infinite alternate;
+      background-image: radial-gradient(3px 3px at 12% 22%, var(--accent-2), transparent), radial-gradient(2px 2px at 30% 72%, var(--accent), transparent),
+        radial-gradient(3px 3px at 55% 35%, var(--accent-2), transparent), radial-gradient(2px 2px at 72% 82%, var(--accent), transparent),
+        radial-gradient(3.5px 3.5px at 86% 16%, var(--accent-2), transparent), radial-gradient(2px 2px at 92% 56%, var(--accent), transparent),
+        radial-gradient(2.5px 2.5px at 42% 90%, var(--accent-2), transparent), radial-gradient(2px 2px at 66% 10%, var(--accent), transparent); }
+    @keyframes twinkle { from { opacity: .35; } to { opacity: .9; } }
+    .hero.fun > *:not(.back-btn):not(.floaters) { position: relative; z-index: 1; }
+    .hero.fun .floaters span { opacity: .75; font-size: 1.9rem; }
+    .hero.fun h1 { text-shadow: 0 0 18px var(--accent-shadow); }
+    .hero.fun .sides { display: flex; justify-content: space-between; max-width: 560px; margin: .9rem auto 0; font-weight: 800; letter-spacing: .08em; font-size: .85rem; }
+    .hero.fun .sides .sci { color: var(--science); } .hero.fun .sides .mag { color: var(--magic); }
+  </style>
+</head>
+<body>
+
+  <header class="hero fun">
+    <a class="back-btn" href="../index.html#week-6">← Back to Week 6</a>
+    <div class="floaters" aria-hidden="true">
+      <span style="left:6%;top:18%">⚙️</span><span style="left:14%;top:62%;animation-delay:-2s">🔬</span>
+      <span style="left:26%;top:30%;animation-delay:-4s">🧪</span><span style="left:4%;top:70%;animation-delay:-1s">⚡</span>
+      <span style="right:6%;top:20%;animation-delay:-1s">🔮</span><span style="right:14%;top:64%;animation-delay:-3s">✨</span>
+      <span style="right:26%;top:28%;animation-delay:-5s">🪄</span><span style="right:4%;top:68%;animation-delay:-2s">🌙</span>
+    </div>
+    <span class="kicker">Week 6 · Explorable</span>
+    <h1>Science or Sorcery?</h1>
+    <p class="tagline">Kaboom or Abracadabra?</p>
+    <div class="sides" aria-hidden="true"><span class="sci">← SCIENCE</span><span class="mag">MAGIC →</span></div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Where does each page land?</h2>
+      <p class="lead">We picked 12 characters that are obviously <b style="color:var(--magic)">magic</b> (Doctor Strange, Ghost Rider …) and 12 that are obviously <b style="color:var(--science)">science</b> (Iron Man 2020, Machine Man …). Each dot is one of the 303 pages: right = its words look more like the magic pages, left = more like the science pages.</p>
+      <details class="how">
+        <summary>How it works</summary>
+        <div class="how">
+          <ul>
+            <li><b>Pages:</b> TF-IDF (or PPMI) vectors, names removed, same settings as in our final project.</li>
+            <li><b>Score:</b> cosine with the magic pages minus cosine with the science pages. Each of the 24 examples is left out of its own group.</li>
+            <li><b>Check:</b> we shuffle the magic and science labels 1,000 times.</li>
+            <li><b>Careful:</b> most of the magic examples are 1970s horror comics, so words like <em>magazine</em> and <em>written</em> also pull towards magic.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="card">
+        <div class="controls">
+          <div class="row">
+            <span class="ctl-label">Text vectors</span>
+            <div class="seg" role="group" aria-label="Text vectors">
+              <button id="v-tfidf" aria-pressed="true">TF-IDF</button>
+              <button id="v-ppmi" aria-pressed="false">PPMI</button>
+            </div>
+            <input type="search" id="find" list="names" placeholder="🔎 Find a character…" aria-label="Find a character">
+            <datalist id="names"></datalist>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="map-box">
+            <svg id="axis" viewBox="0 0 680 330" role="img" aria-label="Every Marvel page on the science to magic axis"></svg>
+            <div class="tip" id="tip"></div>
+          </div>
+          <aside class="panel" id="panel" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Week 6 explorable · GoNuts18 · 02805 Social Graphs and Interactions
+  </footer>
+
+  <script src="axis_data.js"></script>
+  <script>
+    "use strict";
+    (() => {
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (p) p.appendChild(e); return e; };
+      const P = AXIS.pages, S = AXIS.stats;
+      let vec = "tfidf", sel = P.findIndex(p => p.id === "Zombie_(comics)");
+      const col = p => p.k === "m" ? "var(--magic)" : p.k === "s" ? "var(--science)" : "var(--muted)";
+      const pct = v => `${Math.round(v * 100)}%`, pTxt = p => p === 0 ? "p < 0.001" : `p = ${p.toFixed(3)}`;
+      const rank = i => P.filter(q => q[vec][0] > P[i][vec][0]).length + 1;
+      let seed = 11; const jit = P.map(() => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5; });
+
+      function draw() {
+        const svg = $("axis"); svg.innerHTML = "";
+        const L = 30, R = 650, sc = P.map(p => p[vec][0]), max = Math.max(...sc.map(Math.abs));
+        const x = v => L + (v + max) / (2 * max) * (R - L);
+        el("line", { x1: x(0), x2: x(0), y1: 20, y2: 280, stroke: "var(--grid)", "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
+        const lab = (t, xx, anchor, c) => { const e = el("text", { x: xx, y: 312, "text-anchor": anchor, fill: c, "font-size": 14, "font-weight": 700 }, svg); e.textContent = t; };
+        lab("← more science", L, "start", "var(--science)"); lab("more magic →", R, "end", "var(--magic)");
+        const order = P.map((p, i) => i).sort((a, b) => (P[a].k ? 1 : 0) - (P[b].k ? 1 : 0));   // the 24 examples on top
+        for (const i of order) {
+          const p = P[i], cy = 150 + jit[i] * 220;
+          const c = el("circle", { cx: x(p[vec][0]), cy, r: p.k ? 7 : 4.5, fill: col(p), stroke: i === sel ? "var(--text)" : "var(--card)", "stroke-width": i === sel ? 2.5 : 1.2, opacity: p.k ? 0.95 : 0.55 }, svg);
+          c.style.cursor = "pointer";
+          c.addEventListener("click", () => { sel = i; draw(); });
+          c.addEventListener("mousemove", ev => { const t = $("tip"), b = svg.parentElement.getBoundingClientRect();
+            t.innerHTML = `<b>${esc(p.name)}</b> · #${rank(i)} of 303 towards magic`; t.style.left = (ev.clientX - b.left + 12) + "px"; t.style.top = (ev.clientY - b.top - 30) + "px"; t.style.opacity = 1; });
+          c.addEventListener("mouseleave", () => $("tip").style.opacity = 0);
+        }
+        // the chosen page: a ring and its name, so it is easy to find among the 303
+        { const p = P[sel], cx = x(p[vec][0]), cy = 150 + jit[sel] * 220;
+          el("circle", { cx, cy, r: 12, fill: "none", stroke: "var(--text)", "stroke-width": 2.5 }, svg);
+          const right = cx < 480, t = el("text", { x: cx + (right ? 16 : -16), y: cy + 5, "text-anchor": right ? "start" : "end", fill: "var(--text)",
+            "font-size": 14, "font-weight": 700, "paint-order": "stroke", stroke: "var(--card)", "stroke-width": 4 }, svg);
+          t.textContent = p.name; }
+        const s = S[vec], p = P[sel], words = (ws, c) => ws.length ? ws.map(w => `<span style="color:${c};font-weight:600">${esc(w)}</span>`).join(", ") : "–";
+        $("panel").innerHTML = `<h3>Our 24 examples</h3>
+          <div class="facts">
+            <div class="fact"><b>${pct(s.own)}</b>land on their own side (${pct(s.nullOwn)} with shuffled labels, ${pTxt(s.pOwn)})</div>
+            <div class="fact"><b>${pct(s.auc)}</b>of magic–science pairs: the magic example is further right (shuffles ${pct(s.nullAuc)})</div>
+          </div>
+          <h3 style="margin-top:1rem">${esc(p.name)}</h3>
+          <p class="hint" style="margin:.2rem 0 .5rem">${p.k === "m" ? "one of our 12 magic examples" : p.k === "s" ? "one of our 12 science examples" : "not one of our 24 examples"} · #${rank(sel)} of 303 towards magic</p>
+          <p style="font-size:.9rem;margin:.3rem 0">Pulled towards magic by: ${words(p[vec][1], "var(--magic)")}</p>
+          <p style="font-size:.9rem;margin:.3rem 0">Pulled towards science by: ${words(p[vec][2], "var(--science)")}</p>
+          <p class="hint">Click any dot, or try <a href="#" data-go="Ghost_Rider">Ghost Rider</a>, <a href="#" data-go="Will_o'_the_Wisp_(comics)">Will o' the Wisp</a>, <a href="#" data-go="Hulk">Hulk</a> or <a href="#" data-go="Spider-Man">Spider-Man</a>.</p>`;
+        document.querySelectorAll("#panel [data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const i = P.findIndex(q => q.id === a.dataset.go); if (i >= 0) { sel = i; draw(); } }));
+      }
+      const setVec = v => { vec = v; $("v-tfidf").setAttribute("aria-pressed", v === "tfidf"); $("v-ppmi").setAttribute("aria-pressed", v === "ppmi"); draw(); };
+      $("v-tfidf").addEventListener("click", () => setVec("tfidf")); $("v-ppmi").addEventListener("click", () => setVec("ppmi"));
+      $("names").innerHTML = P.map(p => `<option value="${esc(p.name)}">`).join("");
+      // search: picks a character as soon as the name is complete (or picked from the list); Enter takes the best partial match
+      const findPage = (q, exact) => {
+        q = q.trim().toLowerCase(); if (!q) return -1;
+        let i = P.findIndex(p => p.name.toLowerCase() === q);
+        const best = f => { let b = -1; P.forEach((p, j) => { if (f(p.name.toLowerCase()) && (b < 0 || p.name.length < P[b].name.length)) b = j; }); return b; };
+        if (i < 0 && !exact) i = best(n => n.startsWith(q));
+        if (i < 0 && !exact) i = best(n => n.includes(q));
+        return i;
+      };
+      const pick = i => { if (i < 0) { $("find").style.borderColor = "var(--magic)"; return; } $("find").style.borderColor = ""; sel = i; draw(); };
+      $("find").addEventListener("input", () => { const i = findPage($("find").value, true); if (i >= 0) pick(i); else $("find").style.borderColor = ""; });
+      $("find").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pick(findPage($("find").value, false)); } });
+      $("find").addEventListener("change", () => { const i = findPage($("find").value, false); if (i >= 0) pick(i); });
+      draw();
+    })();
+  </script>
+</body>
+</html>
