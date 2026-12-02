@@ -55,6 +55,7 @@
     @media (prefers-reduced-motion: reduce) {
       .hanging-spider, .explorable-logo img { animation: none; }
     }
+
   </style>
 </head>
 <body>
@@ -86,12 +87,11 @@
       <ul class="week-list">
         <li><a href="#week-1">Week 1</a></li>
         <li><a href="#week-2">Week 2</a></li>
-        <li><a href="#week-3" class="placeholder">Week 3</a></li>
-        <li><a href="#week-4" class="placeholder">Week 4</a></li>
+        <li><a href="#week-3">Week 3</a></li>
+        <li><a href="#week-4">Week 4</a></li>
         <li><a href="#week-5">Week 5</a></li>
-        <li><a href="#week-6" class="placeholder">Week 6</a></li>
-        <li><a href="#week-7" class="placeholder">Week 7</a></li>
-        <li><a href="#week-8" class="placeholder">Week 8</a></li>
+        <li><a href="#week-6">Week 6</a></li>
+        <li><a href="#week-7">Week 7</a></li>
       </ul>
     </nav>
 
@@ -129,10 +129,9 @@
           In-degree and out-degree turned out to tell very different
           stories. Spider-Man has an in-degree of 106 &mdash; about a third
           of the network links to him &mdash; but even the character with
-          the most outgoing links, Betsy Braddock, only reaches 28. That
-          makes sense once you think about where the links come from: other
+          the most outgoing links, Betsy Braddock, only reaches 28. My guess is that it comes from where the links come from: other
           editors decide who links to you, but you decide who you link out
-          to. That naturally caps out-degree in a way in-degree never is.
+          to. That could cap out-degree in a way it doesn't cap in-degree.
         </p>
 
         <h4>Power law or not?</h4>
@@ -238,8 +237,7 @@
           The friendship paradox dies in the same way, or rather it never
           depended on the structure. A random character has about 9 links,
           while their friends have about 24, and in 76% of cases the friend
-          has at least as many links. After shuffling, the numbers are
-          exactly the same. That makes sense: the size of the paradox is set
+          has at least as many links. After shuffling, the numbers are almost exactly the same (friends have about 24 links, and the friend has at least as many in 76% of cases). That makes sense: the size of the paradox is set
           by the mean and the spread of the degrees, and the shuffle keeps
           both.
         </p>
@@ -257,15 +255,172 @@
       <section id="week-3">
         <div class="week-heading">
           <h2>Week 3</h2>
+          <p class="week-sub">Four Clicks to Spider-Man, Six Clicks Back</p>
         </div>
-        <p class="empty">Not posted yet.</p>
+        <p>
+          <strong>Short answer:</strong> from almost any Marvel page you can
+          click your way to Spider-Man's page in at most four clicks (1.7 on
+          average), but getting from his page to the others can take up to six
+          (3.2 on average). The reason is simple: 106 pages link to Spider-Man,
+          but his page links to only 9.
+        </p>
+
+        <h3>What we asked</h3>
+        <p>
+          The course suggested a "six degrees of Spider-Man" tool. We made it a
+          Wikipedia game: start on any character's page and only click links
+          to other characters. How many clicks does it take to reach
+          Spider-Man's page, and how many to get from his page back to you?
+          Which character is farthest away?
+        </p>
+
+        <h3>What we did</h3>
+        <p>
+          We took the week 1 network with the arrows kept (an arrow A → B means
+          A's page links to B's), and ran a breadth-first search to and from
+          Spider-Man (the shortest path, following the arrows). To see whether
+          Spider-Man is special, we compared with 100 shuffled networks where
+          every page keeps exactly its number of incoming and outgoing links.
+          For every click we also looked up the sentence on the page where the
+          link sits.
+        </p>
+
+        <h3>What surprised us</h3>
+        <h4>Easy to get there, hard to get away</h4>
+        <p>
+          273 of the 302 other characters can reach Spider-Man, and none needs
+          more than 4 clicks: 106 pages link to him directly, and 141 more are
+          two clicks away. The other way round, his page only links to 9 pages
+          (Black Cat, the Hulk, Venom and six Spider-people), so everything else
+          has to be reached through them: 3.2 clicks on average, and up to 6.
+        </p>
+        <figure class="post-figure">
+          <img src="week3_clicks_spiderman.png" alt="Bar chart of the number of clicks. To Spider-Man: 106 pages need 1 click, 141 need 2, 23 need 3 and 3 need 4. From Spider-Man: 9 pages in 1 click, 39 in 2, 90 in 3, 76 in 4, 14 in 5 and 2 in 6.">
+        </figure>
+
+        <h4>Is that special about Spider-Man? No</h4>
+        <p>
+          In the shuffled networks, where Spider-Man keeps his 106 incoming
+          links but they come from random pages, it takes 1.69 ± 0.02 clicks to
+          reach him, against 1.72 in the real network. So his "six degrees" are explained by how many pages link to him: being linked to a lot is enough, and his place in the network adds nothing extra.
+        </p>
+
+        <h4>The farthest characters have only one door</h4>
+        <p>
+          Three characters need 4 clicks: Thena, Mahr Vehl and the Thin Man.
+          Each of their pages links to exactly one other character, a teammate
+          (Thena → Makkari, the Eternals; Mahr Vehl → Genis-Vell, the Kree
+          Captain Marvels; Thin Man → Jeffrey Mace, the 1940s heroes). The reader is forced to take the
+          detour through the team.
+        </p>
+
+        <h3>What we checked in the text</h3>
+        <p>
+          29 characters can never reach Spider-Man. 17 have no links at all.
+          3 are dead ends: Peggy Carter, Synapse and The Witness are linked to,
+          but their pages link to no other character. And 9 are a trap: the
+          pages of <em>Strikeforce: Morituri</em> (Radian, Scaredycat,
+          Snapdragon, Vyking, …) only link to each other, so a reader who clicks in can never click out again (as long as they stay on these 303 pages).
+        </p>
+        <p>
+          We also looked for the sentence behind every click: for 89% of the
+          clicks we found a sentence that names the next character. The other
+          11% are links that are not in the text, probably from the navigation
+          boxes at the bottom of the pages, or the page uses another name.
+        </p>
+
+        <h3>One limitation</h3>
+        <p>
+          We only count clicks to other pages in the category of 303 Marvel
+          superheroes. A real reader could also click through pages that are
+          not in it (a team page, a comic series), which would make many paths
+          shorter. And a shortest path is not how people actually browse.
+        </p>
+
+        <h4>What we take from it</h4>
+        <p>
+          In a network with arrows, "how far apart" depends on the direction.
+          Spider-Man is close to everyone only because everyone points at him;
+          from his own page, the Marvel universe is surprisingly far away.
+        </p>
       </section>
 
       <section id="week-4">
         <div class="week-heading">
           <h2>Week 4</h2>
+          <p class="week-sub">Aristotle Belongs to Everyone</p>
         </div>
-        <p class="empty">Not posted yet.</p>
+        <p>
+          <strong>Short answer:</strong> Louvain puts Aristotle with Greek and
+          Roman antiquity, but only a third of his links point there. A quarter
+          go to medieval Christian thought, and the rest are spread over the
+          Islamic world, early modern, German and 20th-century philosophy. His links are among the most spread out of the well-linked philosophers, and in 2 of 10 Louvain runs he ends up in another community.
+        </p>
+
+        <h3>What we asked</h3>
+        <p>
+          This week's network is the 1,444 philosophers born before 1900, linked
+          when one's Wikipedia page links to the other's. Louvain splits it into nine communities, and when we name them after their best-connected members, many of them look like traditions: antiquity, Christian and medieval thought, German philosophy, Indian, Chinese, and so on. The course page says that Aristotle is the center of Greek philosophy but "turns up in almost every tradition since". So we asked: can we see that in his links?
+        </p>
+
+        <h3>What we did</h3>
+        <p>
+          We ran Louvain on the giant component (1,374 philosophers, 9,139
+          links; Q = 0.50, against 0.22 for degree-preserving shuffles) and
+          named the nine communities after their best-connected members. The names are our labels, not facts: the communities agree with the course's century lists at an NMI of only 0.40, and one of them puts Al-Kindi, an Arab philosopher, with the Christian thinkers. Then,
+          for every philosopher, we counted how many of their links go into
+          each community, and how spread out that is (the participation
+          coefficient: 0 = all links into one community, close to 1 = spread
+          evenly over many). Because Louvain gives a slightly different answer
+          every run, we also ran it with 10 different seeds and checked which
+          community each philosopher lands in.
+        </p>
+
+        <h3>What surprised us</h3>
+        <h4>Plato stays home; Aristotle does not</h4>
+        <p>
+          Half of Plato's links (50%) go to antiquity. For Aristotle it is only
+          34% (103 of his 300 links). Another 25% go to Christian and medieval
+          thought, 8% to the Islamic and Jewish philosophers, and 10% to early
+          modern science. With weights (how often the pages link) it is the
+          same picture: 45% antiquity, 21% Christian and medieval.
+        </p>
+        <figure class="post-figure">
+          <img src="week4_aristotle.png" alt="Stacked bars of the share of each philosopher's links that go to each of nine communities. Aristotle: 34% antiquity, 25% Christian and medieval, the rest spread. Plato: 50% antiquity. Thomas Aquinas: 61% Christian and medieval. Averroes: 36% Islamic and Jewish, 25% Christian and medieval, 24% antiquity. Kant: 48% German philosophy. Confucius: 67% Chinese philosophy.">
+        </figure>
+
+        <h4>One of the most spread-out philosophers of all</h4>
+        <p>
+          Among the 123 philosophers with at least 30 links, Aristotle's links
+          are the 5th most spread out (participation 0.79, against an average
+          of 0.57). The only ones above him are Jesus, Machiavelli, Plotinus and
+          Spinoza.
+        </p>
+
+        <h4>Louvain hesitates too</h4>
+        <p>
+          In 8 of the 10 runs Aristotle lands in antiquity, but once he moves to
+          the Christian and medieval community and once to the Islamic and
+          Jewish one. Plato is in antiquity in all 10 runs. So Aristotle's "home" is less certain than Plato's.
+        </p>
+
+        <h3>What we checked</h3>
+        <p>
+          We looked at two of Aristotle's own links who are known for reading him. Averroes splits his links almost evenly between the Islamic (36%), Christian (25%) and Greek (24%) communities. Thomas Aquinas, who called Aristotle simply "the Philosopher", is 61% Christian and medieval. That fits the picture, but we did not read the pages, so we cannot say that Aristotle's links to the later traditions go through these two.
+        </p>
+
+        <h3>One limitation</h3>
+        <p>
+          The communities are one Louvain run (seed 0), named by us after their
+          biggest names, and the links are Wikipedia's: a page links to
+          Aristotle when its author mentions him, which says more about who
+          later writers read than about Aristotle's own school. With only a few links the spread is very noisy, so we only rank philosophers with at least 30 links.
+        </p>
+
+        <h4>What we take from it</h4>
+        <p>
+          A partition puts every philosopher in exactly one box. For a philosopher like Aristotle, whose links go to many communities, that box hides most of the picture: we see it only if we look at the links instead of the label.
+        </p>
       </section>
 
       <section id="week-5">
@@ -278,9 +433,9 @@
           <p class="week-sub">She Hulks, He Was Killed</p>
         </div>
         <p>
-          <strong>Short answer:</strong> Wikipedia writes about Marvel's women
-          and men in almost the same way. We found two differences in the
-          words that come right after <em>she</em> and <em>he</em>, but both
+          <strong>Short answer:</strong> in the word right after <em>she</em> and
+          <em>he</em>, Wikipedia writes about Marvel's women and men in almost
+          the same way. We found two differences there, but both
           came from how we cleaned the text: splitting words at hyphens
           turned every <em>She-Hulk</em> into <em>she</em> + <em>hulk</em>,
           and removing stopwords turned every "he was killed" into
@@ -346,9 +501,7 @@
           killer. In the raw text, <em>he was killed</em> (29 times) is more
           than twice as common as <em>he killed</em> (12 times), and the same
           holds for women (10 vs 3). <em>forced</em> is almost only passive
-          (<em>he was forced</em> 24 times, <em>he forced</em> once). So
-          Marvel characters are killed much more often than they kill, and
-          removing the stopwords hid that. Without them the result looked
+          (<em>he was forced</em> 24 times, <em>he forced</em> once). So in these phrases, Marvel characters are killed more often than they kill, and removing the stopwords hid that. Without them the result looked
           more interesting, but it was less true.
         </p>
 
@@ -364,7 +517,7 @@
           11 of the 18 come from one page, Fandral, whose biography is a list
           of short sentences ("He helped quell a mutiny led by Loki&hellip;
           He helped repel an attack of the Flying Trolls&hellip;"). So it is
-          one editor's writing style, not something Marvel men do.
+          one page's writing style, not something Marvel men do.
         </p>
         <p>
           <strong>she met</strong> (14 times on 11 pages) is spread out and
@@ -388,31 +541,285 @@
           Both "differences" between women and men came from steps we chose
           before the analysis: a hyphen rule made <em>hulk</em> one of the most
           common words after <em>she</em>, and removing the stopwords turned victims into killers.
-          The text itself writes <em>she</em> and <em>he</em> in the same
-          way. Preprocessing is not a boring first step: it is part of the
+          In the word right after the pronoun, the text writes <em>she</em>
+          and <em>he</em> in almost the same way. Preprocessing is not a boring first step: it is part of the
           answer.
         </p>
       </section>
 
       <section id="week-6">
+        <a class="explorable-logo" href="week6_explorable/index.html" title="Open the explorable: Science or Sorcery?">
+          <img src="week6_explorable/logo.svg" alt="">
+          <span class="label"><small>Explorable</small>Science or Sorcery?</span>
+        </a>
         <div class="week-heading">
           <h2>Week 6</h2>
+          <p class="week-sub">War Machine, Sorcerer Supreme</p>
         </div>
-        <p class="empty">Not posted yet.</p>
+        <p>
+          <strong>Short answer:</strong> we can place Marvel characters on a
+          scale from science to magic with word vectors, but only if the
+          vectors have learned English from somewhere else. Vectors trained on
+          the Marvel pages alone give a stable map, but a map of something
+          else: in Marvel's own language, <em>machine</em> mostly means
+          War Machine and <em>sorcerer</em> mostly means Sorcerer Supreme.
+        </p>
+
+        <h3>What we asked</h3>
+        <p>
+          The course has a map of the Marvel universe that places every
+          character on a scale from science to magic. It uses GloVe, word
+          vectors learned from all of Wikipedia and the news. This week we
+          also trained our own Word2Vec on the 303 Marvel pages. So: does the
+          scale still work when the words learn their meaning from Marvel
+          itself?
+        </p>
+
+        <h3>What we did</h3>
+        <p>
+          For each character we take its fingerprint: the 20 words with the
+          highest TF-IDF on its page, with names removed. We average the
+          vectors of those words (weighted by TF-IDF), so each character
+          becomes one vector. The scale is the average vector of 8 magic words
+          (<em>magic, spell, sorcerer, demon, &hellip;</em>) minus the average
+          of 8 science words (<em>science, technology, robot, machine,
+          &hellip;</em>). A character's score is how much its vector points
+          along that scale (the cosine).
+        </p>
+        <p>
+          We do this twice, with exactly the same fingerprints and words: once
+          with GloVe (400,000 words, Wikipedia and news) and once with our own
+          Word2Vec (702,250 tokens, only Marvel). To see which map is right, we
+          picked 12 characters that are clearly magic (sorcerers, demons and
+          monsters, like Doctor Strange, Satana and Werewolf by Night) and 12
+          that are clearly science (robots, armor and scientists, like Machine
+          Man, War Machine and Hank Pym), each checked in the first lines of
+          their page.
+        </p>
+
+        <h3>What surprised us</h3>
+        <h4>Two maps that barely agree</h4>
+        <p>
+          The two maps put the 303 characters in almost unrelated orders: the
+          rank correlation is 0.14 (1 would be the same order, 0 no relation
+          at all). Is that just noise from training on a small corpus? No: we
+          trained the Marvel model five times with different random seeds, and
+          the five Marvel maps agree with each other at 0.97. So the Marvel
+          map is stable. It just shows something else.
+        </p>
+
+        <h4>Only one of them sorts our test characters right</h4>
+        <p>
+          If we pick one of our magic characters and one of our science
+          characters at random, how often is the magic one placed further
+          towards magic? With GloVe: 99% of the time. With our Marvel vectors:
+          83% (80&ndash;85% over the five seeds). The Zombie, a "supernatural
+          character" from a horror comic, drops from the 2nd most magic of
+          303 to number 232. Machine Man, an android, goes from almost the
+          most science (294) to the middle (108).
+        </p>
+        <figure class="post-figure">
+          <img src="week6_science_magic.png" alt="Two rows of dots, one for the GloVe map and one for our Marvel Word2Vec map, each running from more science on the left to more magic on the right. 12 known magic characters are plum and 12 known science characters are blue. In the GloVe row the blue dots are all on the left and the plum dots on the right. In the Marvel row they are mixed, and lines between the rows cross: the Zombie moves far towards science, and Machine Man and Will o' the Wisp move towards magic. GloVe sorts them right 99% of the time, the Marvel vectors 83%.">
+        </figure>
+
+        <h4>The pole words had turned into names</h4>
+        <p>
+          So what do the scale's words mean to our Marvel vectors? We asked
+          each vector space for the nearest neighbors of the pole words. In
+          GloVe, <em>machine</em> is next to <em>machines, device,
+          equipment</em>. In our Marvel vectors it is next to <em>org,
+          wayback, spiderfan</em>. The text explains why: <em>machine</em>
+          occurs 244 times, and 74 of them are <strong>War Machine</strong>,
+          32 are <strong>Wayback Machine</strong> (archived web links at the
+          bottom of the pages, "Archived 2005-02-21 at the Wayback Machine at
+          SpiderFan.org") and 14 are time machines. In the same way, 47 of the
+          80 <em>sorcerer</em>s are <strong>Sorcerer Supreme</strong>, and 18
+          of the 61 <em>science</em>s are <strong>science fiction</strong>.
+          So two of our eight science words were, to a large part, a hero's
+          name, citation links and a book genre.
+        </p>
+        <p>
+          And <em>magic</em> itself, in Marvel, is next to <em>entities,
+          properties, altering, weaknesses</em>: the words used to describe
+          superpowers. So in our vectors, words like <em>power, energy</em> and
+          <em>control</em> lean towards magic, and the scale seems to turn into "superpowers vs. no superpowers".
+        </p>
+
+        <h3>What we checked in the text</h3>
+        <p>
+          <strong>Will o' the Wisp</strong> moves from 284 (science) to 90
+          (magic). His page says: "He is a physicist who gained control over
+          the electromagnetic attraction between his body's molecules". That is
+          science, but our Marvel vectors put <em>electromagnetic</em> and
+          <em>control</em> on the magic side.
+        </p>
+        <p>
+          <strong>The Zombie's</strong> fingerprint is <em>zombie, horror,
+          amulet, plague, tale</em>. In GloVe, <em>zombie</em> and
+          <em>amulet</em> point clearly to magic. In our Marvel vectors they
+          point nowhere (almost exactly 0): the Marvel pages never taught them
+          that zombies are spooky.
+        </p>
+        <p>
+          <strong>Is science vs. magic special?</strong> We built 200 scales
+          from 8 random words against 8 random words. On those, GloVe and our
+          Marvel vectors agree at 0.37 (the median). Science vs. magic (0.14)
+          is lower than 86% of them, so it is one of the worse ones, but GloVe
+          and Marvel disagree a lot in general. A scale like war vs. home
+          agrees much better (0.63), probably because words like <em>war,
+          family</em> and <em>mother</em> are used in Marvel much as in
+          everyday English.
+        </p>
+
+        <h3>One limitation</h3>
+        <p>
+          Our 24 "known" characters are few and picked by us, so the 99% and
+          83% are rough numbers. And GloVe's win is partly outside knowledge:
+          it knows that zombies are spooky from horror films and news, not from
+          the Marvel pages. So GloVe draws the map we expect, but our own vectors show how these 303 pages actually use the words.
+        </p>
+
+        <h4>What we take from it</h4>
+        <p>
+          A direction in a vector space gets its meaning from the text the
+          vectors learned from, not from the words we choose for it. In a small
+          corpus full of names, the pole words can quietly turn into names.
+          Before drawing a map, look at the nearest neighbors of the pole
+          words: if <em>machine</em> sits next to <em>wayback</em>, the map
+          is about something else.
+        </p>
+        <p>
+          Can we draw the same scale without word vectors? In our explorable
+          <a href="week6_explorable/index.html">Science or Sorcery?</a> we use
+          the text-comparison method from our final project instead. We take
+          the 12 magic and the 12 science characters from above as examples,
+          and place every page by whether its words (TF-IDF or PPMI) look more
+          like the magic examples or the science examples. With TF-IDF, 22 of
+          the 24 examples land on their own side, even when we leave each one
+          out of its own group (42% with shuffled labels). The order of all
+          303 pages agrees more with GloVe (0.55) than with our Marvel
+          Word2Vec (0.33). Click any page to see which words pull it towards
+          magic or science.
+        </p>
       </section>
 
       <section id="week-7">
         <div class="week-heading">
           <h2>Week 7</h2>
+          <p class="week-sub">Sharing a Sentence, Sharing a Link</p>
         </div>
-        <p class="empty">Not posted yet.</p>
-      </section>
+        <p>
+          <strong>Short answer:</strong> yes, the text can rebuild most of the
+          Marvel network. If we link two characters every time their names
+          appear in the same sentence, the more sentences they share, the more
+          likely their Wikipedia pages also link: 47% for one shared sentence,
+          94% for ten or more. In the disagreements we looked at, the cause was mostly names, not the story.
+        </p>
 
-      <section id="week-8">
-        <div class="week-heading">
-          <h2>Week 8</h2>
-        </div>
-        <p class="empty">Not posted yet.</p>
+        <h3>What we asked</h3>
+        <p>
+          In week 1 we built the Marvel network from hyperlinks: who links to
+          whom. This week we learned to find names in text. So: if we build the
+          network from the text alone, from who is mentioned together with whom,
+          do we get the same network back?
+        </p>
+
+        <h3>What we did</h3>
+        <p>
+          First we needed to find the characters in the text. spaCy's name
+          finder only found a third of the characters in a hand-labelled
+          sample (it calls <em>Odin</em> and <em>Cable</em> organizations, and
+          <em>Avengers</em> a person), so we made our own name list instead:
+          each character's page title plus the real name in brackets at the
+          start of its page (<em>Abomination</em> and <em>Emil Blonsky</em>).
+          A one-word name that is mostly an ordinary word (<em>Speed</em>,
+          <em>Solo</em>, <em>Zombie</em>) is left out, and a name right after
+          another capitalized word does not count (<em>Johnny Storm</em> is not
+          Storm). That gives 390 names for 295 of the 303 characters.
+        </p>
+        <p>
+          Then we read all pages sentence by sentence: two characters get a link
+          when both are named in the same sentence (15,555 sentences name at
+          least one character). We compare that text network with the 1,434
+          hyperlinks from week 1, and with 100 shuffled versions of the text
+          network that keep every character's number of links (the
+          degree-preserving shuffle from week 2).
+        </p>
+
+        <h3>What surprised us</h3>
+        <h4>Text and links agree far more than chance</h4>
+        <p>
+          The text network has 1,218 links, and 719 of them are also
+          hyperlinks. In the shuffled networks only 191 are: the real overlap
+          is 3.8 times larger. And the more sentences two characters share, the
+          more sure we can be that their pages link:
+        </p>
+        <figure class="post-figure">
+          <img src="week7_text_vs_links.png" alt="Bar chart. Of the character pairs named together in one sentence, 47% have pages that link to each other; for 2 shared sentences 60%, for 3 to 4 77%, for 5 to 9 85%, and for 10 or more 94%. A shuffled text network gives 16%, and any two characters 3%.">
+        </figure>
+
+        <h4>On its own page, a character is "he" or "she"</h4>
+        <p>
+          The text network only finds half of the hyperlinks (50%). The reason
+          is simple: on Spider-Man's own page, Spider-Man is mostly
+          <em>he</em>, so a sentence like "He fought Venom" names only Venom.
+          When we also link each page's own character to everyone named on the
+          page, the text finds 86% of the hyperlinks, and the two networks
+          agree on who the hubs are (rank correlation of the degrees 0.90).
+        </p>
+
+        <h4>The disagreements are about names</h4>
+        <p>
+          The strongest text link without a hyperlink is
+          <strong>Hawkeye – Mockingbird</strong>: named together in 39
+          sentences, a married couple with their own comic
+          (<em>Hawkeye &amp; Mockingbird</em>), but no link. Why? Our Hawkeye
+          page is not about Clint Barton, it is about the name: "Hawkeye is
+          the name of several fictional characters". Mockingbird's page says
+          <em>Hawkeye</em> 45 times, but never links to this name page, and
+          Clint Barton's own Wikipedia page is not one of the 303.
+        </p>
+        <p>
+          The other way round, 201 hyperlinks never show up in the text at all:
+          for example, Darkhawk's page links to Spider-Man, but the word
+          <em>Spider-Man</em> is nowhere in Darkhawk's text. Those links probably come from parts of the Wikipedia page that are not in the text we
+          downloaded, such as the navigation boxes at the bottom.
+        </p>
+
+        <h3>What we checked in the text</h3>
+        <p>
+          <strong>Human Torch – Toro</strong> (15 shared sentences, no link)
+          looked like a find, but it is our own mistake: Toro was the partner
+          of the <em>original</em> Human Torch, the android from 1939, and our
+          name list gave "Human Torch" to Johnny Storm. The hyperlinks got it
+          right: Toro links to the android.
+        </p>
+        <p>
+          <strong>Peter Parker</strong> first went to the wrong page: Spider-Man
+          Noir's page starts with "(Peter Parker)", so our rule gave him the
+          name. We fixed that by hand, and also dropped <em>Iron Man</em>,
+          because the only Iron Man page here is the Ultimate version, which
+          would have taken every Iron Man mention.
+        </p>
+
+        <h3>One limitation</h3>
+        <p>
+          Our name list only knows the names in the title and the first
+          brackets, so nicknames and other names (<em>Logan</em>,
+          <em>Ororo</em>, <em>Tony Stark</em>) are missed, 8 characters have no
+          name at all, and a name shared by two characters (the two Human
+          Torches) goes to one of them. Some shared sentences are also lists
+          of comics rather than stories ("the Midnight Sons imprint that
+          included Ghost Rider and Morbius").
+        </p>
+
+        <h4>What we take from it</h4>
+        <p>
+          Text and hyperlinks mostly tell the same story about who is connected to whom. The interesting part is where they disagree: there, the
+          text network points at problems with names, both in the data (a
+          Hawkeye page that is about a name, links hidden in navigation boxes)
+          and in our own name list. Sharing a sentence is not the same as sharing a link, but it is a good guess, and a very good one when it happens often.
+        </p>
       </section>
 
       <section id="group">
